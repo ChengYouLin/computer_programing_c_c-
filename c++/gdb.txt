@@ -1,0 +1,8 @@
+gdb’s common commands
+• run
+• breakpoint line_number
+• print variable
+• set variable
+• next
+• step
+• whatis variable

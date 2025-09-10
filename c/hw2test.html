@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Salary Surface Visualization</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <div id="plot" style="width: 100%; height: 600px;"></div>
+
+    <script>
+        // 假設你有以下數據
+        const data = [
+            { year: 2009, experience: 1, salary: 40000 },
+            { year: 2009, experience: 2, salary: 41000 },
+            { year: 2009, experience: 3, salary: 60000 },
+            { year: 2009, experience: 4, salary: 50000 },
+            { year: 2010, experience: 1, salary: 0 },
+            { year: 2010, experience: 2, salary: 44000 },
+            { year: 2010, experience: 3, salary: 46000 },
+            { year: 2010, experience: 4, salary: 62000 },
+            { year: 2011, experience: 1, salary: 0 },
+            { year: 2011, experience: 2, salary: 0 },
+            { year: 2011, experience: 3, salary: 44000 },
+            { year: 2011, experience: 4, salary: 48000 },
+            { year: 2012, experience: 1, salary: 0 },
+            { year: 2012, experience: 2, salary: 0 },
+            { year: 2012, experience: 3, salary: 0 },
+            { year: 2012, experience: 4, salary: 46000 }
+        ];
+
+        // 準備 X, Y, Z 數據
+        const years = [...new Set(data.map(d => d.year))];
+        const experiences = [...new Set(data.map(d => d.experience))];
+
+        const zValues = experiences.map(exp => {
+            return years.map(year => {
+                const entry = data.find(d => d.year === year && d.experience === exp);
+                return entry ? entry.salary : null; // 若沒有數據則填入 null
+            });
+        });
+
+        // 準備 Plotly.js 所需的數據
+        const plotData = [{
+            type: 'surface',
+            z: zValues,
+            colorscale: 'Viridis',
+            showscale: true
+        }];
+
+        const layout = {
+            scene: {
+                xaxis: {
+                    title: 'Experience',
+                    tickvals: experiences,
+                    ticktext: experiences.map(exp => `Experience ${exp}`)
+                },
+                yaxis: {
+                    title: 'Year',
+                    tickvals: years,
+                    ticktext: years.map(year => `Year ${year}`)
+                },
+                zaxis: {
+                    title: 'Salary',
+                }
+            }
+        };
+
+        Plotly.newPlot('plot', plotData, layout);
+    </script>
+</body>
+</html>
